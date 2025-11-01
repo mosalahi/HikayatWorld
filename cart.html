@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق - Hikayat World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌙 Hikayat World</h1>
+                    <p class="tagline">عالم الحكايات</p>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="cart.html" class="cart-icon active">
+                        <span class="icon">🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h2 class="section-title">سلة التسوق</h2>
+
+            <div class="cart-container" id="cartContainer">
+                <div class="empty-cart" id="emptyCart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>سلة التسوق فارغة</h3>
+                    <p>لم تقم بإضافة أي قصص إلى السلة بعد</p>
+                    <a href="index.html" class="btn btn-primary">تصفح القصص</a>
+                </div>
+
+                <div class="cart-content" id="cartContent" style="display: none;">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be inserted here -->
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span class="summary-label">المجموع الكلي:</span>
+                            <span class="summary-value" id="totalPrice">0 ريال</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn btn-primary btn-large" id="checkoutBtn">إتمام الطلب</button>
+                            <a href="index.html" class="btn btn-secondary btn-large">متابعة التسوق</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Hikayat World - عالم الحكايات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // عرض محتويات السلة
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCart();
+
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (confirm('هل تريد إتمام الطلب؟')) {
+                    alert('✅ تم إتمام طلبك بنجاح! شكراً لك على الشراء من عالم الحكايات.');
+                    clearCart();
+                    location.reload();
+                }
+            });
+        });
+
+        function displayCart() {
+            const cart = getCart();
+            const emptyCart = document.getElementById('emptyCart');
+            const cartContent = document.getElementById('cartContent');
+            const cartItems = document.getElementById('cartItems');
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartContent.style.display = 'none';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            cartContent.style.display = 'block';
+
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const product = getProductById(item.productId);
+                if (product) {
+                    const itemTotal = product.priceValue * item.quantity;
+                    total += itemTotal;
+
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-image">
+                            <img src="${product.image}" alt="${product.title}">
+                        </div>
+                        <div class="cart-item-info">
+                            <h3 class="cart-item-title">${product.title}</h3>
+                            <p class="cart-item-price">${product.price} ريال</p>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.productId}, ${item.quantity - 1})">-</button>
+                            <span class="quantity-value">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.productId}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <div class="cart-item-total">
+                            <span class="item-total">${itemTotal} ريال</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.productId})">×</button>
+                    `;
+                    cartItems.appendChild(cartItem);
+                }
+            });
+
+            document.getElementById('totalPrice').textContent = total + ' ريال';
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                const cart = getCart();
+                const item = cart.find(i => i.productId === productId);
+                if (item) {
+                    item.quantity = newQuantity;
+                    saveCart(cart);
+                    displayCart();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            if (confirm('هل تريد حذف هذه القصة من السلة؟')) {
+                let cart = getCart();
+                cart = cart.filter(item => item.productId !== productId);
+                saveCart(cart);
+                displayCart();
+                updateCartCount();
+            }
+        }
+
+        function clearCart() {
+            localStorage.removeItem('cart');
+        }
+    </script>
+</body>
+</html>

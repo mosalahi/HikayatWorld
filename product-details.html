@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل القصة - Hikayat World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌙 Hikayat World</h1>
+                    <p class="tagline">عالم الحكايات</p>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="cart.html" class="cart-icon">
+                        <span class="icon">🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Details Section -->
+    <section class="product-details">
+        <div class="container">
+            <div class="details-container" id="productDetailsContainer">
+                <div class="details-image">
+                    <img id="detailsImage" src="" alt="">
+                </div>
+                <div class="details-info">
+                    <h1 class="details-title" id="detailsTitle"></h1>
+                    <p class="details-description" id="detailsDescription"></p>
+                    <div class="details-price" id="detailsPrice"></div>
+                    <div class="details-actions">
+                        <button class="btn btn-primary btn-large" id="addToCartBtn">أضف إلى السلة</button>
+                        <a href="index.html" class="btn btn-secondary btn-large">العودة للمتجر</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Hikayat World - عالم الحكايات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // عرض تفاصيل المنتج
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+
+            if (productId) {
+                const product = getProductById(productId);
+                if (product) {
+                    document.getElementById('detailsImage').src = product.image;
+                    document.getElementById('detailsImage').alt = product.title;
+                    document.getElementById('detailsTitle').textContent = product.title;
+                    document.getElementById('detailsDescription').textContent = product.fullDescription;
+                    document.getElementById('detailsPrice').textContent = product.price + ' ريال';
+
+                    document.getElementById('addToCartBtn').addEventListener('click', function() {
+                        addToCart(productId);
+                        alert('تمت إضافة القصة إلى السلة بنجاح!');
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

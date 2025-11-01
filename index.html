@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hikayat World - عالم الحكايات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌙 Hikayat World</h1>
+                    <p class="tagline">عالم الحكايات</p>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">الرئيسية</a>
+                    <a href="cart.html" class="cart-icon">
+                        <span class="icon">🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">اكتشف عالماً من الحكايات الساحرة</h2>
+                <p class="hero-description">قصص مميزة تأخذك في رحلة خيالية مليئة بالإثارة والمتعة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">قصصنا المميزة</h2>
+            <div class="products-grid" id="productsContainer">
+                <!-- Product 1 -->
+                <div class="product-card" data-id="1">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&h=800&fit=crop" alt="رحلة إلى القمر">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">رحلة إلى القمر</h3>
+                        <p class="product-description">قصة خيال علمي مشوقة للأطفال تأخذهم في مغامرة فضائية</p>
+                        <div class="product-footer">
+                            <span class="product-price">45 ريال</span>
+                            <div class="product-actions">
+                                <button class="btn btn-secondary" onclick="viewDetails(1)">عرض التفاصيل</button>
+                                <button class="btn btn-primary" onclick="addToCart(1)">أضف للسلة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-id="2">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1511300636408-a63a89df3482?w=600&h=800&fit=crop" alt="سر الغابة المسحورة">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">سر الغابة المسحورة</h3>
+                        <p class="product-description">قصة مغامرات مليئة بالإثارة والألغاز</p>
+                        <div class="product-footer">
+                            <span class="product-price">35 ريال</span>
+                            <div class="product-actions">
+                                <button class="btn btn-secondary" onclick="viewDetails(2)">عرض التفاصيل</button>
+                                <button class="btn btn-primary" onclick="addToCart(2)">أضف للسلة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-id="3">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=800&fit=crop" alt="حكايات جدتي">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">حكايات جدتي</h3>
+                        <p class="product-description">مجموعة قصص تراثية عربية أصيلة</p>
+                        <div class="product-footer">
+                            <span class="product-price">50 ريال</span>
+                            <div class="product-actions">
+                                <button class="btn btn-secondary" onclick="viewDetails(3)">عرض التفاصيل</button>
+                                <button class="btn btn-primary" onclick="addToCart(3)">أضف للسلة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Hikayat World - عالم الحكايات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
